@@ -1,7 +1,16 @@
-from utils.find_recent_folder import find_most_recent_yyyymm_folder
-from utils.get_recent_flacs import get_most_recent_flac_files
-from utils.check_ffplay import check_ffplay_available
-from utils.play_flacs import play_flac_files
+try:
+    # Normal path: imported by Talon's loader as
+    # user.most_recent_command_playback.play_recent_flacs
+    from .utils.find_recent_folder import find_most_recent_yyyymm_folder
+    from .utils.get_recent_flacs import get_most_recent_flac_files
+    from .utils.check_ffplay import check_ffplay_available
+    from .utils.play_flacs import play_flac_files
+except ImportError:
+    # Fallback: run directly as a script (python play_recent_flacs.py)
+    from utils.find_recent_folder import find_most_recent_yyyymm_folder
+    from utils.get_recent_flacs import get_most_recent_flac_files
+    from utils.check_ffplay import check_ffplay_available
+    from utils.play_flacs import play_flac_files
 import sys
 
 RECORDINGS_DIR = "~/.talon/recordings"
